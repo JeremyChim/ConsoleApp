@@ -1,19 +1,27 @@
-﻿Console.Write("输入第一个数：");
-int num1 = int.Parse(Console.ReadLine());  // 转字符串为int
+﻿using System;  // 必须加：Console来自这里
 
-Console.Write("输入第二个数：");
-int num2 = int.Parse(Console.ReadLine());
-
-int sum = num1 + num2;
-Console.WriteLine($"和是：{sum}");  // $"" 是字符串插值，C#6+特性
-
-if (sum > 10)
+// 类定义
+public class Person
 {
-    Console.WriteLine("大于10！");
-}
-else
-{
-    Console.WriteLine("小于等于10。");
+    public string Name;  // 简单字段（非属性），避开null检查
+
+    public void SayHello()
+    {
+        Console.WriteLine("Hi, I'm " + Name);  // 输出问候
+    }
 }
 
-Console.ReadKey();
+// 主程序类
+class Program
+{
+    static void Main(string[] args)
+    {
+        // 创建对象并初始化
+        Person p = new Person();
+        p.Name = "小明";  // 手动设值
+        p.SayHello();    // 调用方法：输出 Hi, I'm 小明
+
+        Console.WriteLine("程序结束，按任意键退出...");
+        Console.ReadKey();  // 暂停
+    }
+}
